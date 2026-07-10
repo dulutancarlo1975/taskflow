@@ -148,6 +148,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 /* --------------------------------------------------------------------------
@@ -1689,7 +1690,39 @@ body:has(.app-shell) {
     grid-template-columns: 1fr;
   }
 
+  .hero-intro {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding-top: 0;
+  }
+
+  .hero-content {
+    padding: var(--space-8) var(--space-5);
+    text-align: center;
+  }
+
+  .landing-hero .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    min-height: auto;
+  }
+
+  .hero-visual img {
+    max-height: 280px;
+  }
+
   .hero-features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-workbuddy-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .about-highlights {
     grid-template-columns: 1fr;
   }
 
@@ -1752,10 +1785,6 @@ body:has(.app-shell) {
     width: 100%;
   }
 
-  .hero-content {
-    padding: var(--space-8) var(--space-5);
-  }
-
   .auth-panel,
   .content-panel {
     padding: var(--space-6);
@@ -1792,8 +1821,39 @@ body:has(.app-shell) {
 }
 
 @media (max-width: 480px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .hero-features {
+    gap: var(--space-3);
+  }
+
+  .hero-features .feature-card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-3);
+    text-align: left;
+    padding: var(--space-4);
+  }
+
+  .feature-card .feature-icon {
+    margin: 0;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .feature-card h3 {
+    white-space: nowrap;
+  }
+
   .header-brand {
     align-items: center;
+    justify-content: center;
   }
 
   .logo-img {
@@ -1805,9 +1865,49 @@ body:has(.app-shell) {
     font-size: var(--text-md);
   }
 
+  .site-nav {
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .site-nav a {
+    padding: 8px 10px;
+  }
+
   .header-actions {
     width: 100%;
-    justify-content: center;
+    justify-content: stretch;
+    flex-direction: column;
+  }
+
+  .header-actions > * {
+    width: 100%;
+  }
+
+  .hero-content {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .hero-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions > * {
+    width: 100%;
+  }
+
+  .page-main {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+
+  .auth-panel,
+  .content-panel {
+    padding: var(--space-5);
   }
 
   .section-header h2,

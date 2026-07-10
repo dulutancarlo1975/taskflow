@@ -80,7 +80,7 @@ export default function Landing() {
           </div>
         </ContentPanel>
       </section>
-
+ 
 
       <section className="content-section" aria-labelledby="how-it-works-heading">
         <ContentPanel>
