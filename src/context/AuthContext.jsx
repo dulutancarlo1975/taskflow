@@ -14,17 +14,14 @@ export function AuthProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
-      login(email, password) {
-        const result = loginUser(email, password);
+      async login(email, password) {
+        const result = await loginUser(email, password);
         if (result.ok) setUser(result.user);
         return result;
       },
-      register(name, email, password) {
-        const result = registerUser(name, email, password);
-        if (result.ok) {
-          const loginResult = loginUser(email, password);
-          if (loginResult.ok) setUser(loginResult.user);
-        }
+      async register(name, email, password) {
+        const result = await registerUser(name, email, password);
+        if (result.ok) setUser(result.user);
         return result;
       },
       logout() {

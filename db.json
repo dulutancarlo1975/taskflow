@@ -1,20 +1,22 @@
 {
   "tasks": [
     {
+      "id": 1,
       "title": "Set up project structure",
       "description": "Create folders and files for TaskFlow",
       "priority": "high",
-      "status": "done",
-      "dueDate": "2026-06-01",
-      "id": 1
+      "status": "pending",
+      "dueDate": "2026-07-11",
+      "category": "Personal"
     },
     {
       "id": 2,
       "title": "Style the task cards",
       "description": "Apply CSS priority borders and status badges",
       "priority": "medium",
-      "status": "pending",
-      "dueDate": "2026-06-05"
+      "status": "in-progress",
+      "dueDate": "2026-06-05",
+      "category": "Personal"
     },
     {
       "title": "Deploy frontend and API",
@@ -25,20 +27,41 @@
       "id": 3
     },
     {
-      "title": "ENGLISH EXAM",
-      "description": "Module 7-9",
+      "title": "Final Project in IT0063",
+      "description": "Do the script, documentation and do a video.",
       "priority": "high",
-      "status": "done",
-      "dueDate": "2026-06-12",
+      "status": "pending",
+      "dueDate": "2026-07-14",
+      "category": "School",
       "id": 4
     },
     {
-      "title": "MATH EXAM",
-      "description": "MODULE 6-7",
+      "title": "Finalize Quarterly Report",
+      "description": "Prepare the presentation for friday and make it medium priority",
       "priority": "medium",
-      "status": "in-progress",
-      "dueDate": "2026-06-06",
+      "status": "pending",
+      "dueDate": "2026-07-17",
+      "category": "Personal",
       "id": 5
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "WorkBuddy Admin",
+      "email": "admin@workbuddy.app",
+      "password": "admin123",
+      "role": "admin",
+      "status": "active"
+    },
+    {
+      "id": 1783741526074,
+      "name": "Carlo Dulutan",
+      "email": "carlo@gmail.com",
+      "password": "12345678",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-07-11T03:45:26.074Z"
     }
   ]
 }

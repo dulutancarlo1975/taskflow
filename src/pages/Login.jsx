@@ -14,16 +14,19 @@ export default function Login() {
   const location = useLocation();
   const [error, setError] = useState('');
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setError('');
 
     const form = e.target;
-    const result = login(form.email.value, form.password.value);
+    const result = await login(form.email.value, form.password.value);
 
     if (result.ok) {
-      const redirectTo = location.state?.from?.pathname || '/dashboard';
-      navigate(redirectTo, { replace: true });
+      const redirectTo = location.state?.from?.pathname;
+      const targetPath = result.user?.role === 'admin'
+        ? '/admin/dashboard'
+        : redirectTo || '/dashboard';
+      navigate(targetPath, { replace: true });
     } else {
       setError(result.message);
     }

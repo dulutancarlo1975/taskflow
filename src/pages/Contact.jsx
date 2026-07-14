@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import PageOverview from '../components/PageOverview';
 import Alert from '../components/ui/Alert';
 import Button from '../components/ui/Button';
 import { ContentPanel } from '../components/ui/Card';
@@ -17,7 +16,7 @@ export default function Contact() {
   }
 
   return (
-    <PageShell centered>
+    <PageShell className="page-main--contact">
   
 
       <section className="content-section" aria-labelledby="contact-heading">

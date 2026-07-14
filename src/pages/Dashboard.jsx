@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import PageOverview from '../components/PageOverview';
 import Badge from '../components/ui/Badge';
-import Button from '../components/ui/Button';
 import LoadingIndicator from '../components/ui/LoadingIndicator';
 import PageShell from '../components/ui/PageShell';
 import StatCard from '../components/ui/StatCard';
@@ -32,6 +30,7 @@ export default function Dashboard() {
 
   const stats = getTaskStats(tasks);
   const recentTasks = getRecentTasks(tasks);
+  const completionRate = stats.total ? Math.round((stats.completed / stats.total) * 100) : 0;
 
   return (
     <PageShell className="page-main--app">
@@ -52,6 +51,24 @@ export default function Dashboard() {
             <StatCard label="Completed Tasks" value={stats.completed} variant="completed" />
             <StatCard label="Pending Tasks" value={stats.pending} variant="pending" />
             <StatCard label="In-Progress Tasks" value={stats.inProgress} variant="in-progress" />
+          </section>
+
+          <section className="dashboard-grid" aria-label="Productivity overview">
+            <article className="content-panel">
+              <h3>Weekly Productivity Summary</h3>
+              <div className="chart-list">
+                <div className="chart-row"><span>Completed</span><div className="chart-bar"><div style={{ width: `${Math.min(completionRate * 1.4, 100)}%` }} /></div></div>
+                <div className="chart-row"><span>Pending</span><div className="chart-bar"><div style={{ width: `${Math.min((stats.pending / Math.max(stats.total, 1)) * 100, 100)}%` }} /></div></div>
+              </div>
+            </article>
+            <article className="content-panel">
+              <h3>Productivity Snapshot</h3>
+              <ul className="info-list">
+                <li><strong>Completion</strong><span>{completionRate}%</span></li>
+                <li><strong>Active focus</strong><span>{stats.inProgress} tasks in progress</span></li>
+                <li><strong>Next review</strong><span>Check notifications</span></li>
+              </ul>
+            </article>
           </section>
 
           <section className="dashboard-recent content-section" aria-labelledby="recent-tasks-heading">

@@ -13,19 +13,19 @@ export default function Register() {
   const navigate = useNavigate();
   const [error, setError] = useState('');
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setError('');
 
     const form = e.target;
-    const result = register(
+    const result = await register(
       form.name.value,
       form.email.value,
       form.password.value
     );
 
     if (result.ok) {
-      navigate('/dashboard');
+      navigate(result.user?.role === 'admin' ? '/admin/dashboard' : '/dashboard');
     } else {
       setError(result.message);
     }

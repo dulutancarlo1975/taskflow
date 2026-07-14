@@ -27,12 +27,15 @@ const FILTER_OPTIONS = [
   { value: 'done', label: 'Done' }
 ];
 
+const CATEGORY_OPTIONS = ['School', 'Work', 'Personal', 'Projects'];
+
 const emptyForm = {
   title: '',
   description: '',
   priority: 'medium',
   status: 'pending',
-  dueDate: ''
+  dueDate: '',
+  category: 'Personal'
 };
 
 export default function Tasks() {
@@ -40,6 +43,10 @@ export default function Tasks() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [currentFilter, setCurrentFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [priorityFilter, setPriorityFilter] = useState('all');
+  const [dateFilter, setDateFilter] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
 
@@ -64,10 +71,14 @@ export default function Tasks() {
     loadTasks();
   }, [loadTasks]);
 
-  const visibleTasks =
-    currentFilter === 'all'
-      ? tasks
-      : tasks.filter((t) => t.status === currentFilter);
+  const visibleTasks = tasks.filter((task) => {
+    const matchesStatus = currentFilter === 'all' || task.status === currentFilter;
+    const matchesSearch = !search || task.title.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = categoryFilter === 'all' || task.category === categoryFilter;
+    const matchesPriority = priorityFilter === 'all' || task.priority === priorityFilter;
+    const matchesDate = !dateFilter || task.dueDate === dateFilter;
+    return matchesStatus && matchesSearch && matchesCategory && matchesPriority && matchesDate;
+  });
 
   const stats = getTaskStats(tasks);
   const doneCount = stats.completed;
@@ -102,7 +113,8 @@ export default function Tasks() {
       description: form.description.trim(),
       priority: form.priority,
       status: form.status,
-      dueDate: form.dueDate
+      dueDate: form.dueDate,
+      category: form.category
     };
 
     try {
@@ -131,7 +143,8 @@ export default function Tasks() {
       description: task.description || '',
       priority: task.priority,
       status: task.status,
-      dueDate: task.dueDate || ''
+      dueDate: task.dueDate || '',
+      category: task.category || 'Personal'
     });
   }
 
@@ -243,15 +256,24 @@ export default function Tasks() {
                   </SelectInput>
                 </FormField>
               </div>
-              <FormField id="dueDate" label="Due Date">
-                <TextInput
-                  type="date"
-                  id="dueDate"
-                  name="dueDate"
-                  value={form.dueDate}
-                  onChange={handleFormChange}
-                />
-              </FormField>
+              <div className="form-row">
+                <FormField id="category" label="Category">
+                  <SelectInput id="category" name="category" value={form.category} onChange={handleFormChange}>
+                    {CATEGORY_OPTIONS.map((category) => (
+                      <option key={category} value={category}>{category}</option>
+                    ))}
+                  </SelectInput>
+                </FormField>
+                <FormField id="dueDate" label="Due Date">
+                  <TextInput
+                    type="date"
+                    id="dueDate"
+                    name="dueDate"
+                    value={form.dueDate}
+                    onChange={handleFormChange}
+                  />
+                </FormField>
+              </div>
               <div className="form-actions">
                 <Button type="submit" variant="primary">
                   {editingId !== null ? 'Update Task' : 'Add Task'}
@@ -278,6 +300,22 @@ export default function Tasks() {
               value={currentFilter}
               onChange={setCurrentFilter}
             />
+            <div className="inline-actions" style={{ flexWrap: 'wrap' }}>
+              <TextInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search tasks" />
+              <SelectInput value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
+                <option value="all">All categories</option>
+                {CATEGORY_OPTIONS.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </SelectInput>
+              <SelectInput value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
+                <option value="all">All priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </SelectInput>
+              <TextInput type="date" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} />
+            </div>
             <Button
               variant="clear-done"
               onClick={handleClearCompleted}

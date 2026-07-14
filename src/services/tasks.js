@@ -1,4 +1,5 @@
 import { API, usesPersistedApi } from './api';
+import seedData from '../../db.json';
 
 export const PRIORITY_VALUES = ['low', 'medium', 'high'];
 export const STATUS_VALUES = ['pending', 'in-progress', 'done'];
@@ -16,7 +17,8 @@ export function normalizeTask(raw) {
     description: String(raw.description || '').trim(),
     priority: PRIORITY_VALUES.includes(raw.priority) ? raw.priority : 'medium',
     status: STATUS_VALUES.includes(raw.status) ? raw.status : 'pending',
-    dueDate: raw.dueDate || ''
+    dueDate: raw.dueDate || '',
+    category: raw.category || 'Personal'
   };
 }
 
@@ -62,16 +64,34 @@ function nextLocalId(tasks) {
   return Math.max(...tasks.map((t) => Number(t.id) || 0)) + 1;
 }
 
+function getSeedTasks() {
+  return Array.isArray(seedData.tasks) ? seedData.tasks.map(normalizeTask) : [];
+}
+
 export async function fetchTasks() {
   const cached = loadTasksFromBrowser();
-  if (cached) return cached;
+  if (cached !== null) return cached;
 
-  const res = await fetch(API);
-  if (!res.ok) throw new Error('Failed to load tasks');
-  const data = await res.json();
-  const tasks = data.map(normalizeTask);
-  saveTasksToBrowser(tasks);
-  return tasks;
+  try {
+    const res = await fetch(API);
+    if (!res.ok) throw new Error('Failed to load tasks');
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error('Task API returned an invalid response');
+
+    const tasks = data.map(normalizeTask);
+    if (tasks.length > 0 || usesPersistedApi()) {
+      saveTasksToBrowser(tasks);
+      return tasks;
+    }
+  } catch (error) {
+    if (usesPersistedApi()) throw error;
+  }
+
+  // my-json-server is a read-only demo service and may be unavailable or empty.
+  // Keep the app useful by loading the checked-in task data in that case.
+  const fallbackTasks = getSeedTasks();
+  saveTasksToBrowser(fallbackTasks);
+  return fallbackTasks;
 }
 
 export async function createTask(taskObj, tasks) {

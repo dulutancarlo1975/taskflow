@@ -114,6 +114,12 @@ Open:
 http://localhost:5500
 ```
 
+### Optional: use the free AI Task Assistant
+
+The AI assistant runs a small open-source model in the visitor's browser. It does not require an API key, billing account, or server. On the first use, the browser downloads the model, so generation can take a little longer. Modern browsers and devices provide the best experience.
+
+Use **Generate Task Draft** on the Create Task page. The assistant fills the form for review; it does not save a task automatically.
+
 ### 4) Build for production (GitHub Pages)
 
 ```bash
